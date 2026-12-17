@@ -9,9 +9,10 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository<Product , Integer> {
 
     @Query("""
-           select p
+           select distinct p
            from Product as p
-           where p.isAvailable = ?1 and p.quantity > ?2
+           join p.inventories as inventory
+           where p.isAvailable = ?1 and inventory.quantity > ?2
                 """)
     List<Product> findAvailableProduct(Boolean isAvailable , Integer quantity);
 

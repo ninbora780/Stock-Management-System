@@ -4,7 +4,7 @@ spring:
     name: M2-stockms
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/postgres
+    url: jdbc:postgresql://localhost:5432/m2_stockms_db
     username: postgres
     password: bora9898
     driver-class-name: org.postgresql.Driver

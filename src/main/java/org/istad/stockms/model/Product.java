@@ -6,10 +6,12 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.util.List;
+
 @Setter
 @Getter
 @Entity
-@Table(name = "m2_products")
+@Table(name = "products")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -25,10 +27,14 @@ public class Product {
         private String description;
 
         @Column(nullable = false)
-        private BigDecimal price;
+        private BigDecimal unitPrice;
 
         @Column(nullable = false)
-        private Integer quantity;
+        private BigDecimal priceOut;
+
+        private Integer alertQuantity;
+
+        private String unitOfMeasure;
 
         @Column(nullable = false)
         private Boolean isAvailable;
@@ -36,6 +42,17 @@ public class Product {
         @JsonIgnore
         @ManyToOne
         private Category category;
+
+        @Column(nullable = false , unique = true , length = 60)
+        private String skuCode;
+
+        @JsonIgnore
+        @ManyToOne
+        private Supplier supplier;
+
+        @OneToMany(mappedBy = "product")
+        private List<Inventory> inventories;
+
         @ManyToOne
         private User user;
     }

@@ -7,7 +7,7 @@ import java.util.UUID;
 @Setter
 @Getter
 @Entity
-@Table(name = "m2_users")
+@Table(name = "users")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

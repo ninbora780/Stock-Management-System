@@ -7,7 +7,7 @@ import lombok.*;
 import java.util.List;
 
 @Entity
-@Table(name = "m2_categories")
+@Table(name = "categories")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,6 +17,10 @@ public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @ManyToOne
+    @JoinColumn(name = "parents_id")
+    private Category parentsCategory;
 
     @Column(length = 30, nullable = false)
     private String name;
