@@ -1,7 +1,7 @@
 
 spring:
   application:
-    name: M2-restapi
+    name: M2-stockms
 
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres
@@ -18,4 +18,4 @@ spring:
         format_sql: true
 
 server:
-  port: 20000
+  port: 20001
